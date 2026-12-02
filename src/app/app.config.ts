@@ -15,7 +15,7 @@ export const appConfig: ApplicationConfig = {
     provideHttpClient(withInterceptors([iamInterceptor])),
     provideTranslateService({
       loader: provideTranslateHttpLoader({ prefix: './i18n/', suffix: '.json' }),
-      fallbackLang: 'en'
+      fallbackLang: 'en-US'
     }),
     provideNativeDateAdapter(),
     provideRouter(routes, withComponentInputBinding()),
