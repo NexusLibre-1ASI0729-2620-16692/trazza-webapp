@@ -1,0 +1,64 @@
+<section class="trazza-page">
+  <header class="trazza-page-header">
+    <div>
+      <h1>{{ 'simulator.title' | translate }}</h1>
+      <p>{{ 'simulator.subtitle' | translate }}</p>
+    </div>
+  </header>
+  @if (trips().length) {
+    <div class="trazza-grid">
+      <div class="span-4-lg stack">
+        <article class="trazza-panel stack">
+          <mat-form-field appearance="outline" subscriptSizing="dynamic">
+            <mat-label>{{ 'simulator.trip' | translate }}</mat-label>
+            <mat-select [value]="tripId()" (selectionChange)="selectTrip($event.value)" [disabled]="running()">
+              @for (trip of trips(); track trip.id) {
+                <mat-option [value]="trip.id">{{ trip.vehicle.plate }} · {{ trip.label }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+          <mat-form-field appearance="outline" subscriptSizing="dynamic">
+            <mat-label>{{ 'simulator.source' | translate }}</mat-label>
+            <mat-select [value]="source()" (selectionChange)="source.set($event.value)" [disabled]="running()">
+              @for (option of sources; track option) {
+                <mat-option [value]="option">{{ 'simulator.sources.' + option | translate }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+          <mat-form-field appearance="outline" subscriptSizing="dynamic">
+            <mat-label>{{ 'simulator.interval' | translate }}</mat-label>
+            <input matInput type="number" min="1" max="60" [ngModel]="intervalSeconds()" (ngModelChange)="intervalSeconds.set($event)" [disabled]="running()">
+          </mat-form-field>
+          <mat-form-field appearance="outline" subscriptSizing="dynamic">
+            <mat-label>{{ 'simulator.steps' | translate }}</mat-label>
+            <input matInput type="number" min="2" max="200" [ngModel]="stepsPerLeg()" (ngModelChange)="stepsPerLeg.set($event)" [disabled]="running()">
+          </mat-form-field>
+          <mat-checkbox [checked]="deviate()" (change)="deviate.set($event.checked)" [disabled]="running()">{{ 'simulator.deviate' | translate }}</mat-checkbox>
+          <div class="row wrap">
+            @if (running()) {
+              <button mat-stroked-button type="button" class="warn-button" (click)="stop()"><mat-icon>stop</mat-icon>{{ 'simulator.stop' | translate }}</button>
+            } @else {
+              <button mat-flat-button type="button" [disabled]="!trip()" (click)="start()"><mat-icon>play_arrow</mat-icon>{{ 'simulator.start' | translate }}</button>
+            }
+          </div>
+          <small class="text-sm trazza-muted">{{ 'simulator.simulated-note' | translate }}</small>
+        </article>
+        <article class="trazza-panel">
+          <h2 class="text-lg mt-0">{{ 'simulator.log' | translate }}</h2>
+          <ul class="simulator-log" aria-live="polite">
+            @for (entry of log(); track entry.id) {
+              <li [class.alert]="entry.alert">{{ entry.time }} · {{ entry.text }}</li>
+            } @empty {
+              <li>{{ 'simulator.log-empty' | translate }}</li>
+            }
+          </ul>
+        </article>
+      </div>
+      <div class="span-8-lg">
+        <article class="trazza-panel"><app-route-map [stops]="stops()" [track]="sent()" [alerts]="alerts()" height="32rem"/></article>
+      </div>
+    </div>
+  } @else if (!loading()) {
+    <app-empty-state icon="route" titleKey="simulator.empty-title" messageKey="simulator.empty"/>
+  }
+</section>

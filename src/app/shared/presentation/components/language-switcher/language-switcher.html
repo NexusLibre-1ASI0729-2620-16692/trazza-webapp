@@ -7,7 +7,7 @@
     <mat-button-toggle [value]="language"
                        [attr.aria-label]="'languages.' + language | translate"
                        (change)="useLanguage(language)">
-      {{ language.toUpperCase() }}
+      {{ language.split('-')[0].toUpperCase() }}
     </mat-button-toggle>
   }
 </mat-button-toggle-group>

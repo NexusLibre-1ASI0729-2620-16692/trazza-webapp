@@ -1,5 +1,6 @@
-import {AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, effect, input, OnDestroy, viewChild} from '@angular/core';
+import {AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, effect, inject, input, OnDestroy, viewChild} from '@angular/core';
 import * as L from 'leaflet';
+import {RoutingApi} from '../../../infrastructure/routing-api';
 
 export interface MapStop {
   label: string;
@@ -13,7 +14,10 @@ export interface MapPoint {
   longitude: number;
 }
 
-/** Read only map of a route: labelled stops joined by a dashed line, the GPS track in green and alerts in red. */
+/**
+ * Read only map of a route: labelled stops joined by the street route (OSRM), the GPS track in green and alerts in red.
+ * While the street route loads, or when it cannot be found, the stops are joined by a dashed straight line.
+ */
 @Component({
   selector: 'app-route-map',
   template: `<div #mapElement class="route-map" [style.height]="height()"></div>`,
@@ -36,6 +40,8 @@ export class RouteMap implements AfterViewInit, OnDestroy {
   private map: L.Map | null = null;
   private layer: L.LayerGroup | null = null;
   private fitted = false;
+  private drawId = 0;
+  private readonly routing = inject(RoutingApi);
 
   constructor() {
     effect(() => this.draw(this.stops(), this.track(), this.alerts()));
@@ -57,6 +63,7 @@ export class RouteMap implements AfterViewInit, OnDestroy {
   private draw(stops: MapStop[], track: MapPoint[], alerts: MapPoint[]): void {
     if (!this.map || !this.layer) return;
     this.layer.clearLayers();
+    const current = ++this.drawId;
     const bounds: L.LatLngTuple[] = [];
     const located = stops.filter(stop => stop.latitude !== null && stop.longitude !== null);
     const stopPoints = located.map(stop => [stop.latitude!, stop.longitude!] as L.LatLngTuple);
@@ -77,9 +84,16 @@ export class RouteMap implements AfterViewInit, OnDestroy {
       bounds.push(...trackPoints);
     }
     alerts.forEach(alert => L.circleMarker([alert.latitude, alert.longitude], { radius: 7, color: '#dc2626', fillOpacity: 0.7 }).addTo(this.layer!));
+    if (stopPoints.length > 1) void this.drawStreetRoute(stopPoints, current);
     if (bounds.length && !this.fitted) {
       this.map.fitBounds(L.latLngBounds(bounds).pad(0.2), { animate: false });
       this.fitted = true;
     }
+  }
+
+  private async drawStreetRoute(stopPoints: L.LatLngTuple[], current: number): Promise<void> {
+    const streetPath = await this.routing.route(stopPoints.map(([latitude, longitude]) => [latitude, longitude]));
+    if (!streetPath || current !== this.drawId || !this.layer) return;
+    L.polyline(streetPath, { color: '#5b7ad6', weight: 4, opacity: 0.85 }).addTo(this.layer).bringToBack();
   }
 }

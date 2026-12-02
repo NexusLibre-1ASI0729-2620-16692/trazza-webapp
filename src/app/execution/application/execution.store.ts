@@ -3,6 +3,7 @@ import {firstValueFrom} from 'rxjs';
 import {ExecutionApi, TrackingResult, TripAction} from '../infrastructure/execution-api';
 import {Trip} from '../domain/model/trip.entity';
 import {TrackingPoint} from '../domain/model/tracking-point.entity';
+import {TrackingSource} from '../domain/model/tracking-source.value-object';
 import {DeviationAlert} from '../domain/model/deviation-alert.entity';
 import {Evidence, Incident} from '../domain/model/incident.entity';
 import {IotDevice} from '../domain/model/iot-device.entity';
@@ -55,8 +56,9 @@ export class ExecutionStore {
     return firstValueFrom(this.api.listTrackingPoints(tripId));
   }
 
-  recordTrackingPoint(tripId: string, point: { latitude: number; longitude: number; speedKmh: number | null }): Promise<TrackingResult> {
-    return firstValueFrom(this.api.recordTrackingPoint(tripId, point));
+  recordTrackingPoint(tripId: string, point: { latitude: number; longitude: number; speedKmh: number | null },
+                      source: TrackingSource = TrackingSource.PHONE): Promise<TrackingResult> {
+    return firstValueFrom(this.api.recordTrackingPoint(tripId, point, source));
   }
 
   listAlerts(tripId: string): Promise<DeviationAlert[]> {

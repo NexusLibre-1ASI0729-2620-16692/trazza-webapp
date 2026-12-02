@@ -22,7 +22,10 @@
     "open-shipments": "Envíos abiertos",
     "proposals": "Ofertas",
     "shipment-requests": "Mis envíos",
-    "trips": "Viajes"
+    "trips": "Viajes",
+    "gps-simulator": "Simulador GPS",
+    "drivers": "Conductores",
+    "saved-addresses": "Direcciones guardadas"
   },
   "menu": {
     "carrier-account": "Cuenta de transportista",
@@ -69,7 +72,9 @@
     "network": "No pudimos conectar con el servidor de Trazza. Verifica que la API simulada esté en ejecución.",
     "unexpected": "Ocurrió un error inesperado. Inténtalo de nuevo.",
     "geolocation-denied": "Se negó el permiso de ubicación.",
-    "geolocation-unavailable": "Este navegador no puede compartir su ubicación."
+    "geolocation-unavailable": "Este navegador no puede compartir su ubicación.",
+    "address-not-found": "No encontramos esa dirección. Haz clic en el mapa para marcar el punto.",
+    "geocoding-failed": "La búsqueda de direcciones no está disponible ahora. Haz clic en el mapa para marcar el punto."
   },
   "alerts": {
     "offers-waiting": "Tienes {{ count }} oferta(s) esperando tu respuesta",
@@ -865,11 +870,13 @@
     "reason-required": "Escribe el motivo.",
     "resolution-required": "Escribe la resolución.",
     "volume-positive": "El volumen debe ser mayor que 0.",
-    "weight-positive": "El peso debe ser mayor que 0."
+    "weight-positive": "El peso debe ser mayor que 0.",
+    "simulator-stops-required": "El viaje necesita al menos dos puntos en el mapa.",
+    "simulator-steps-invalid": "Usa entre 2 y 200 puntos por tramo."
   },
   "languages": {
-    "en": "Inglés",
-    "es": "Español"
+    "en-US": "Inglés",
+    "es-419": "Español"
   },
   "api-errors": {
     "account-locked": "Demasiados intentos fallidos. Vuelve a intentarlo en 15 minutos.",
@@ -1035,5 +1042,39 @@
     "publish": "Publicar envío",
     "published": "Envío publicado.",
     "view-routes": "Rutas compatibles"
+  },
+  "map": {
+    "address-placeholder": "Calle, número y distrito",
+    "saved-addresses": "Direcciones guardadas",
+    "my-location": "Usar mi ubicación",
+    "search": "Buscar dirección en el mapa",
+    "selected-point": "Punto elegido: {{ latitude }}, {{ longitude }}",
+    "click-hint": "Busca la dirección o haz clic en el mapa para marcar el punto."
+  },
+  "simulator": {
+    "title": "Simulador GPS",
+    "subtitle": "Envía puntos GPS a lo largo de un viaje como tu celular o el dispositivo IoT, sin manejar la ruta.",
+    "trip": "Viaje (recogido o en tránsito)",
+    "source": "Fuente de los puntos",
+    "sources": {
+      "PHONE": "Celular del transportista",
+      "IOT": "Dispositivo IoT simulado"
+    },
+    "interval": "Segundos entre puntos",
+    "steps": "Puntos por tramo",
+    "deviate": "Desviar unos 3 km (provoca una alerta)",
+    "start": "Iniciar",
+    "stop": "Detener",
+    "log": "Actividad",
+    "log-empty": "Aún no se envían puntos.",
+    "simulated-note": "Datos simulados para demos. Marca la entrega desde el viaje cuando llegue.",
+    "empty-title": "No hay viajes en ruta",
+    "empty": "Marca primero el recojo de un viaje y vuelve para simular su ruta.",
+    "started": "Simulación iniciada: {{ count }} puntos.",
+    "stopped": "Simulación detenida.",
+    "arrived": "Llegó al destino. Marca la entrega desde el viaje.",
+    "failed": "La simulación se detuvo porque no se pudo enviar un punto.",
+    "point-sent": "Punto {{ index }}/{{ total }} enviado, viaje {{ status }}.",
+    "alert": "Alerta de desvío: {{ km }} km."
   }
 }
