@@ -9,7 +9,7 @@ import {SessionRefresher} from './session-refresher';
 const withSession = (request: HttpRequest<unknown>, token: string | null): HttpRequest<unknown> => request.clone({
   setHeaders: {
     ...(token ? { Authorization: `Bearer ${token}` } : {}),
-    'Accept-Language': document.documentElement.lang || 'en'
+    'Accept-Language': document.documentElement.lang || 'en-US'
   }
 });
 

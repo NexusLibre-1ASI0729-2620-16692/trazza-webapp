@@ -6,8 +6,8 @@ The application uses `@ngx-translate/core` with English as the default language 
 
 | File | Language |
 |:--|:--|
-| `public/i18n/en.json` | English (default) |
-| `public/i18n/es.json` | Spanish |
+| `public/i18n/en-US.json` | English (default) |
+| `public/i18n/es-419.json` | Spanish |
 
 Both files must contain exactly the same keys.
 
@@ -26,8 +26,8 @@ Both files must contain exactly the same keys.
 ## Adding a new text
 
 1. Choose a key grouped by feature, for example `return-route.list-title`.
-2. Add the English text to `public/i18n/en.json`.
-3. Add the Spanish text to `public/i18n/es.json` under the same key.
+2. Add the English text to `public/i18n/en-US.json`.
+3. Add the Spanish text to `public/i18n/es-419.json` under the same key.
 4. Use the key in the template with the `translate` pipe.
 
 ## Language switcher

@@ -180,7 +180,7 @@ Accepted
 The statement requires English and Spanish, with English as default.
 
 ### Decision
-- Use `@ngx-translate/core` with `@ngx-translate/http-loader` reading `public/i18n/en.json` and `public/i18n/es.json`.
+- Use `@ngx-translate/core` with `@ngx-translate/http-loader` reading `public/i18n/en-US.json` and `public/i18n/es-419.json`.
 - Domain and validation errors are thrown as translation keys (`validation.*`, `matching.*`, `errors.*`) and translated in the presentation layer by `FeedbackService`.
 - `LocaleService` exposes the current language as a signal so date pipes (`trazzaDate`, `trazzaTime`) re-render with `es-PE` or `en-GB` formats.
 

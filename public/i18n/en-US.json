@@ -868,8 +868,8 @@
     "weight-positive": "The weight must be greater than 0."
   },
   "languages": {
-    "en": "English",
-    "es": "Spanish"
+    "en-US": "English",
+    "es-419": "Spanish"
   },
   "api-errors": {
     "account-locked": "Too many failed attempts. Try again in 15 minutes.",

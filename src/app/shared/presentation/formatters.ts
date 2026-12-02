@@ -11,7 +11,7 @@ const STATUS_SEVERITIES: Readonly<Record<string, Severity>> = Object.freeze({
   VALIDATED: 'success', SUBMITTED: 'warn', AVAILABLE: 'success', LOANED: 'info', NOT_SUBMITTED: 'secondary'
 });
 
-const localeOf = (language: string | null | undefined): string => language === 'es' ? 'es-PE' : 'en-GB';
+const localeOf = (language: string | null | undefined): string => language?.startsWith('es') ? 'es-PE' : 'en-GB';
 
 export const formatDate = (value: string | null | undefined, language?: string | null): string => {
   if (!value) return '—';

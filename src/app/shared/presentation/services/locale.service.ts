@@ -6,12 +6,19 @@ import {TranslateService} from '@ngx-translate/core';
 @Injectable({providedIn: 'root'})
 export class LocaleService {
   static readonly STORAGE_KEY = 'trazza.language';
-  static readonly DEFAULT_LANGUAGE = 'en';
-  static readonly SUPPORTED_LANGUAGES: readonly string[] = Object.freeze(['en', 'es']);
+  static readonly DEFAULT_LANGUAGE = 'en-US';
+  static readonly SUPPORTED_LANGUAGES: readonly string[] = Object.freeze(['en-US', 'es-419']);
+  /** Languages saved by earlier versions, mapped to the regional ones. */
+  static readonly LEGACY_LANGUAGES: Readonly<Record<string, string>> = Object.freeze({ en: 'en-US', es: 'es-419' });
+
+  static normalize(language: string | null | undefined): string {
+    if (!language) return LocaleService.DEFAULT_LANGUAGE;
+    const regional = LocaleService.LEGACY_LANGUAGES[language] ?? language;
+    return LocaleService.SUPPORTED_LANGUAGES.includes(regional) ? regional : LocaleService.DEFAULT_LANGUAGE;
+  }
 
   static preferredLanguage(): string {
-    const stored = localStorage.getItem(LocaleService.STORAGE_KEY);
-    return stored && LocaleService.SUPPORTED_LANGUAGES.includes(stored) ? stored : LocaleService.DEFAULT_LANGUAGE;
+    return LocaleService.normalize(localStorage.getItem(LocaleService.STORAGE_KEY));
   }
 
   private readonly translate = inject(TranslateService);
@@ -25,7 +32,8 @@ export class LocaleService {
     return this.translate.getLangs();
   }
 
-  use(language: string): void {
+  use(requested: string): void {
+    const language = LocaleService.normalize(requested);
     this.translate.use(language);
     localStorage.setItem(LocaleService.STORAGE_KEY, language);
     document.documentElement.lang = language;
