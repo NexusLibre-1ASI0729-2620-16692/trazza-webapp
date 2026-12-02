@@ -69,7 +69,9 @@
     "network": "We could not reach the Trazza server. Check that the mock API is running.",
     "unexpected": "An unexpected error occurred. Please try again.",
     "geolocation-denied": "Location permission was denied.",
-    "geolocation-unavailable": "This browser cannot share its location."
+    "geolocation-unavailable": "This browser cannot share its location.",
+    "address-not-found": "We could not find that address. Click the map to place the point.",
+    "geocoding-failed": "The address search is not available right now. Click the map to place the point."
   },
   "alerts": {
     "offers-waiting": "You have {{ count }} offer(s) waiting for your answer",
@@ -1035,5 +1037,13 @@
     "publish": "Publish shipment",
     "published": "Shipment published.",
     "view-routes": "Compatible routes"
+  },
+  "map": {
+    "address-placeholder": "Street, number and district",
+    "saved-addresses": "Saved addresses",
+    "my-location": "Use my location",
+    "search": "Search address on the map",
+    "selected-point": "Selected point: {{ latitude }}, {{ longitude }}",
+    "click-hint": "Search the address or click the map to place the point."
   }
 }

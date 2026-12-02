@@ -69,7 +69,9 @@
     "network": "No pudimos conectar con el servidor de Trazza. Verifica que la API simulada esté en ejecución.",
     "unexpected": "Ocurrió un error inesperado. Inténtalo de nuevo.",
     "geolocation-denied": "Se negó el permiso de ubicación.",
-    "geolocation-unavailable": "Este navegador no puede compartir su ubicación."
+    "geolocation-unavailable": "Este navegador no puede compartir su ubicación.",
+    "address-not-found": "No encontramos esa dirección. Haz clic en el mapa para marcar el punto.",
+    "geocoding-failed": "La búsqueda de direcciones no está disponible ahora. Haz clic en el mapa para marcar el punto."
   },
   "alerts": {
     "offers-waiting": "Tienes {{ count }} oferta(s) esperando tu respuesta",
@@ -1035,5 +1037,13 @@
     "publish": "Publicar envío",
     "published": "Envío publicado.",
     "view-routes": "Rutas compatibles"
+  },
+  "map": {
+    "address-placeholder": "Calle, número y distrito",
+    "saved-addresses": "Direcciones guardadas",
+    "my-location": "Usar mi ubicación",
+    "search": "Buscar dirección en el mapa",
+    "selected-point": "Punto elegido: {{ latitude }}, {{ longitude }}",
+    "click-hint": "Busca la dirección o haz clic en el mapa para marcar el punto."
   }
 }
