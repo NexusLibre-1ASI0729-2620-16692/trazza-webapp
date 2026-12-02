@@ -62,7 +62,8 @@
     "send": "Send",
     "show-password": "Show password",
     "hide-password": "Hide password",
-    "open": "Open"
+    "open": "Open",
+    "save": "Save"
   },
   "messages": {
     "done": "Done"
@@ -74,7 +75,9 @@
     "geolocation-denied": "Location permission was denied.",
     "geolocation-unavailable": "This browser cannot share its location.",
     "address-not-found": "We could not find that address. Click the map to place the point.",
-    "geocoding-failed": "The address search is not available right now. Click the map to place the point."
+    "geocoding-failed": "The address search is not available right now. Click the map to place the point.",
+    "invalid-request": "Some fields are not valid. Check them and try again.",
+    "session-expired": "Your session expired. Sign in again."
   },
   "alerts": {
     "offers-waiting": "You have {{ count }} offer(s) waiting for your answer",
@@ -130,7 +133,20 @@
     "pickup-until": "Pick-up until",
     "reason": "Reason",
     "serial-number": "Serial number",
-    "type": "Type"
+    "type": "Type",
+    "model": "Model",
+    "max-load": "Maximum load",
+    "volume": "Volume",
+    "length": "Length",
+    "width": "Width",
+    "height": "Height",
+    "sex": "Sex",
+    "experience": "Experience",
+    "label": "Label",
+    "address": "Address",
+    "coordinates": "Coordinates",
+    "business-type": "Business type",
+    "comment": "Comment"
   },
   "columns": {
     "trip": "Trip",
@@ -159,7 +175,9 @@
     "counterpart": "Counterpart",
     "departure": "Departure",
     "shipment": "Shipment",
-    "slots": "Slots"
+    "slots": "Slots",
+    "reason": "Reason",
+    "points": "Points"
   },
   "filters": {
     "all-statuses": "All statuses",
@@ -257,7 +275,10 @@
     "submit": "Sign in",
     "no-account": "Don't have an account?",
     "as-carrier": "Sign up as Carrier",
-    "as-merchant": "Sign up as Merchant"
+    "as-merchant": "Sign up as Merchant",
+    "create-account": "Create an account",
+    "show-password": "Show password",
+    "hide-password": "Hide password"
   },
   "sign-up": {
     "title": "Create your account",
@@ -278,7 +299,11 @@
     "read-terms": "Read the Terms & Conditions and the Privacy Policy",
     "submit": "Create account",
     "have-account": "Already have an account?",
-    "choose-role": "Choose your account type"
+    "choose-role": "Choose your account type",
+    "roles": "How will you use Trazza?",
+    "roles-hint": "You can choose both and add the other role later from your profile.",
+    "business": "Your business",
+    "privacy": "Your DNI and personal data are stored encrypted and are only used to verify your identity."
   },
   "profile": {
     "title": "Profile",
@@ -289,7 +314,23 @@
     "pending-verification": "Verification pending",
     "rating": "Rating",
     "ratings-count": "Ratings",
-    "saved": "Profile updated."
+    "saved": "Profile updated.",
+    "account": "Account",
+    "roles": "Roles",
+    "identity": "Identity",
+    "verify-identity": "Verify identity",
+    "verify-hint": "The RENIEC check is simulated in this version.",
+    "contact": "Contact data",
+    "business": "Business",
+    "become-carrier": "Become a carrier",
+    "become-carrier-hint": "Publish your return routes and carry cargo on the way back.",
+    "add-carrier-role": "Add carrier role",
+    "become-merchant": "Become a merchant",
+    "add-merchant-role": "Add merchant role",
+    "identity-saved": "Contact data saved",
+    "business-saved": "Business data saved",
+    "role-added": "Role added",
+    "verification-sent": "Identity verification sent"
   },
   "vehicle": {
     "list-title": "My vehicles",
@@ -309,7 +350,13 @@
     "deactivate": "Deactivate",
     "confirm-delete": "Delete the vehicle {{ plate }}?",
     "empty-title": "You have no vehicles yet",
-    "empty-content": "Add a vehicle to start publishing return routes."
+    "empty-content": "Add a vehicle to start publishing return routes.",
+    "title": "My trucks",
+    "subtitle": "Trucks you use for your return routes.",
+    "edit": "Edit truck",
+    "volume-auto": "Calculated from the dimensions if empty",
+    "confirm-deactivate": "Deactivate the truck {{ plate }}? It will no longer be offered for new routes.",
+    "deactivated": "Truck deactivated"
   },
   "return-route": {
     "list-title": "My return routes",
@@ -578,7 +625,15 @@
     "rate-carrier": "Rate the carrier",
     "score": "Score",
     "tags": "What stood out",
-    "rate": "Rate {{name}}"
+    "rate": "Rate {{name}}",
+    "list-title": "Ratings",
+    "list-subtitle": "What carriers and merchants said about you after each trip.",
+    "count": "{{ count }} rating(s) received",
+    "view-trip": "View trip",
+    "empty": "You have no ratings yet.",
+    "title": "Rate {{ name }}",
+    "points-hint": "You earn loyalty points for each rating you send.",
+    "send": "Send rating"
   },
   "reputation": {
     "title": "Ratings",
@@ -872,7 +927,13 @@
     "volume-positive": "The volume must be greater than 0.",
     "weight-positive": "The weight must be greater than 0.",
     "simulator-stops-required": "The trip needs at least two points on the map.",
-    "simulator-steps-invalid": "Use between 2 and 200 points per leg."
+    "simulator-steps-invalid": "Use between 2 and 200 points per leg.",
+    "score-range": "Choose from 1 to 5 stars.",
+    "points-positive": "Write a whole number of points greater than 0.",
+    "points-insufficient": "You do not have enough points.",
+    "role-required": "Choose at least one role.",
+    "merchant-data-required": "Write the business name and type.",
+    "label-required": "Write a name for the address."
   },
   "languages": {
     "en-US": "English",
@@ -1076,5 +1137,34 @@
     "failed": "The simulation stopped because a point could not be sent.",
     "point-sent": "Point {{ index }}/{{ total }} sent, trip {{ status }}.",
     "alert": "Deviation alert: {{ km }} km."
+  },
+  "points": {
+    "title": "Loyalty points",
+    "subtitle": "Points you earn with completed trips and ratings.",
+    "balance": "Available points",
+    "redeem": "Redeem points",
+    "rules": "Points are earned with confirmed trips and ratings and cannot be transferred.",
+    "redeemed": "Points redeemed"
+  },
+  "driver": {
+    "title": "Drivers",
+    "subtitle": "People who drive your trucks.",
+    "add": "Add driver",
+    "edit": "Edit driver",
+    "deactivate": "Deactivate driver",
+    "deactivated": "Driver deactivated",
+    "saved": "Driver saved",
+    "sex-none": "Prefer not to say",
+    "sex-f": "Female",
+    "sex-m": "Male",
+    "sex-x": "Other"
+  },
+  "saved-address": {
+    "title": "Saved addresses",
+    "subtitle": "Places you use often, ready to pick on the map.",
+    "add": "Add address",
+    "label-placeholder": "Warehouse, store, home...",
+    "saved": "Address saved",
+    "deleted": "Address deleted"
   }
 }
