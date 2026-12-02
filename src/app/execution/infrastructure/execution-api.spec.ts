@@ -1,3 +1,4 @@
+import {TrackingSource} from '../domain/model/tracking-source.value-object';
 import {TestBed} from '@angular/core/testing';
 import {provideHttpClient} from '@angular/common/http';
 import {HttpTestingController, provideHttpClientTesting} from '@angular/common/http/testing';
@@ -100,6 +101,16 @@ describe('ExecutionApi', () => {
       alert: null, tripStatus: 'IN_TRANSIT'
     });
     expect(alert).toBeNull();
+  });
+
+  it('records a tracking point as the simulated IoT device', () => {
+    api.recordTrackingPoint('trip-1', { latitude: -12.1, longitude: -77.0, speedKmh: 45 }, TrackingSource.IOT).subscribe();
+    const request = http.expectOne(`${base}/trips/trip-1/tracking-points`);
+    expect(request.request.body).toEqual({ latitude: -12.1, longitude: -77.0, speedKmh: 45, source: 'IOT' });
+    request.flush({
+      point: { id: 3, latitude: -12.1, longitude: -77.0, speedKmh: 45, source: 'IOT', recordedAt: '2026-11-12T15:12:00Z' },
+      alert: null, tripStatus: 'IN_TRANSIT'
+    });
   });
 
   it('acknowledges a deviation alert', () => {
