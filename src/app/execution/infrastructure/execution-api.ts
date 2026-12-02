@@ -5,6 +5,7 @@ import {PlatformApi} from '../../shared/infrastructure/platform-api';
 import {DeviationAlertResource, IncidentResource, TrackingPointResource, TrackingResultResource, TripResource} from './execution-resources';
 import {Trip} from '../domain/model/trip.entity';
 import {TrackingPoint} from '../domain/model/tracking-point.entity';
+import {TrackingSource} from '../domain/model/tracking-source.value-object';
 import {DeviationAlert} from '../domain/model/deviation-alert.entity';
 import {Incident, Evidence} from '../domain/model/incident.entity';
 import {IotDevice} from '../domain/model/iot-device.entity';
@@ -52,8 +53,9 @@ export class ExecutionApi extends PlatformApi {
     return this.get<TrackingPointResource[]>(`${ExecutionApi.TRIPS_PATH}/${id}/tracking-points`);
   }
 
-  recordTrackingPoint(id: string, point: { latitude: number; longitude: number; speedKmh: number | null }): Observable<TrackingResult> {
-    return this.post<TrackingResultResource>(`${ExecutionApi.TRIPS_PATH}/${id}/tracking-points`, { ...point, source: 'PHONE' }).pipe(
+  recordTrackingPoint(id: string, point: { latitude: number; longitude: number; speedKmh: number | null },
+                      source: TrackingSource = TrackingSource.PHONE): Observable<TrackingResult> {
+    return this.post<TrackingResultResource>(`${ExecutionApi.TRIPS_PATH}/${id}/tracking-points`, { ...point, source }).pipe(
       map(result => ({ point: result.point, alert: result.alert ? new DeviationAlert(result.alert) : null, tripStatus: result.tripStatus }))
     );
   }
