@@ -23,7 +23,9 @@
     "proposals": "Offers",
     "shipment-requests": "My shipments",
     "trips": "Trips",
-    "gps-simulator": "GPS simulator"
+    "gps-simulator": "GPS simulator",
+    "drivers": "Drivers",
+    "saved-addresses": "Saved addresses"
   },
   "menu": {
     "carrier-account": "Carrier account",

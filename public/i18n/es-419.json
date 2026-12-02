@@ -23,7 +23,9 @@
     "proposals": "Ofertas",
     "shipment-requests": "Mis envíos",
     "trips": "Viajes",
-    "gps-simulator": "Simulador GPS"
+    "gps-simulator": "Simulador GPS",
+    "drivers": "Conductores",
+    "saved-addresses": "Direcciones guardadas"
   },
   "menu": {
     "carrier-account": "Cuenta de transportista",
