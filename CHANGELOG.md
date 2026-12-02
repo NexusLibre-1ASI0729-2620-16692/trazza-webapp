@@ -11,6 +11,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Unit tests for the `execution` bounded context: domain entities and commands, `ExecutionStore`, `ExecutionApi`, routes, `TripList`, `IotDeviceList` and `IncidentPanel`.
 - Unit tests for `FeedbackService` and the collection helpers of the shared kernel.
 - Documentation of the `execution` bounded context, its sequence diagram and ADR-014 on visibility-aware polling.
+- **Address search:** the map picker searches addresses with OpenStreetMap Nominatim, and a clicked point fills an empty address.
+- **Street routes:** routes between stops follow the streets with the public OSRM demo server, falling back to a straight line.
+- **GPS simulator:** carriers can send points along a picked-up trip as the phone or the simulated IoT device (`/execution/gps-simulator`).
+- Map labels and the missing drivers and saved addresses titles in both languages.
+
+### Changed
+- Locales are `en-US` (default) and `es-419`; a saved `en` or `es` is moved to the new code.
+
+### Fixed
+- The side menu links to the current views instead of pages that no longer exist, and adds trips, drivers, saved addresses, IoT devices and the GPS simulator.
 
 ## [1.2.0] - 2026-11-14
 
