@@ -22,7 +22,8 @@
     "open-shipments": "Open shipments",
     "proposals": "Offers",
     "shipment-requests": "My shipments",
-    "trips": "Trips"
+    "trips": "Trips",
+    "gps-simulator": "GPS simulator"
   },
   "menu": {
     "carrier-account": "Carrier account",
@@ -867,7 +868,9 @@
     "reason-required": "Write the reason.",
     "resolution-required": "Write the resolution.",
     "volume-positive": "The volume must be greater than 0.",
-    "weight-positive": "The weight must be greater than 0."
+    "weight-positive": "The weight must be greater than 0.",
+    "simulator-stops-required": "The trip needs at least two points on the map.",
+    "simulator-steps-invalid": "Use between 2 and 200 points per leg."
   },
   "languages": {
     "en-US": "English",
@@ -1045,5 +1048,31 @@
     "search": "Search address on the map",
     "selected-point": "Selected point: {{ latitude }}, {{ longitude }}",
     "click-hint": "Search the address or click the map to place the point."
+  },
+  "simulator": {
+    "title": "GPS simulator",
+    "subtitle": "Send GPS points along a trip as your phone or the IoT device, without driving the route.",
+    "trip": "Trip (picked up or in transit)",
+    "source": "Source of the points",
+    "sources": {
+      "PHONE": "Carrier's phone",
+      "IOT": "Simulated IoT device"
+    },
+    "interval": "Seconds between points",
+    "steps": "Points per leg",
+    "deviate": "Move about 3 km away (raises an alert)",
+    "start": "Start",
+    "stop": "Stop",
+    "log": "Activity",
+    "log-empty": "No points sent yet.",
+    "simulated-note": "Simulated data for demos. Mark the delivery from the trip when it arrives.",
+    "empty-title": "No trips on the road",
+    "empty": "Mark the pick-up of a trip first, then come back to simulate its route.",
+    "started": "Simulation started: {{ count }} points.",
+    "stopped": "Simulation stopped.",
+    "arrived": "Arrived at the destination. Mark the delivery from the trip.",
+    "failed": "The simulation stopped because a point could not be sent.",
+    "point-sent": "Point {{ index }}/{{ total }} sent, trip {{ status }}.",
+    "alert": "Deviation alert: {{ km }} km."
   }
 }
