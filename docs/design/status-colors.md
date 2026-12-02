@@ -26,4 +26,4 @@ Any status not listed uses `secondary`.
 
 ## Labels
 
-The tag text comes from the translation key `statuses.<STATUS>`, so every new status needs an entry in both `public/i18n/en.json` and `public/i18n/es.json`.
+The tag text comes from the translation key `statuses.<STATUS>`, so every new status needs an entry in both `public/i18n/en-US.json` and `public/i18n/es-419.json`.

@@ -47,8 +47,8 @@ trazza-web-application/
 │   ├── favicon.ico                         # Application favicon
 │   ├── trazza-logo.svg                     # Brand logo
 │   └── i18n/                               # Translation dictionaries for @ngx-translate
-│       ├── en.json                         # English strings (default)
-│       └── es.json                         # Spanish strings
+│       ├── en-US.json                      # English strings (default)
+│       └── es-419.json                     # Latin American Spanish strings
 ├── server/                                 # Fake REST API backend (json-server)
 │   ├── db.json                             # Seed data for every resource
 │   ├── routes.json                         # /api/v1/* rewrite rules
