@@ -1,5 +1,5 @@
 import {
-  AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, effect, input, model, OnDestroy, signal, viewChild
+  AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, effect, inject, input, model, OnDestroy, signal, viewChild
 } from '@angular/core';
 import {FormsModule} from '@angular/forms';
 import {MatFormFieldModule} from '@angular/material/form-field';
@@ -11,6 +11,8 @@ import {MatTooltip} from '@angular/material/tooltip';
 import {TranslatePipe} from '@ngx-translate/core';
 import * as L from 'leaflet';
 import {Place} from '../../../domain/model/place.value-object';
+import {GeocodingApi} from '../../../infrastructure/geocoding-api';
+import {LocaleService} from '../../services/locale.service';
 
 export interface SavedPlace {
   id: string | number;
@@ -20,7 +22,10 @@ export interface SavedPlace {
   longitude: number;
 }
 
-/** Address input plus a Leaflet map. A click on the map, a saved address or the device location sets the point. */
+/**
+ * Address input plus a Leaflet map. A click on the map, a saved address, the device location or an address search
+ * (OpenStreetMap Nominatim) sets the point, and a clicked point fills an empty address.
+ */
 @Component({
   selector: 'app-map-picker',
   imports: [FormsModule, MatFormFieldModule, MatInput, MatSelectModule, MatIconButton, MatIcon, MatTooltip, TranslatePipe],
@@ -30,8 +35,13 @@ export interface SavedPlace {
         <mat-form-field appearance="outline" class="picker-address">
           <mat-label>{{ label() }}</mat-label>
           <input matInput [id]="inputId()" [ngModel]="value().address" (ngModelChange)="update({ address: $event })"
-                 [placeholder]="'map.address-placeholder' | translate" autocomplete="off">
+                 [placeholder]="'map.address-placeholder' | translate" autocomplete="off"
+                 (keydown.enter)="$event.preventDefault(); searchAddress()">
         </mat-form-field>
+        <button mat-icon-button type="button" [matTooltip]="'map.search' | translate" [disabled]="searching()"
+                [attr.aria-label]="'map.search' | translate" (click)="searchAddress()">
+          <mat-icon>{{ searching() ? 'hourglass_empty' : 'search' }}</mat-icon>
+        </button>
         @if (savedAddresses().length) {
           <mat-form-field appearance="outline" class="picker-saved">
             <mat-label>{{ 'map.saved-addresses' | translate }}</mat-label>
@@ -55,8 +65,8 @@ export interface SavedPlace {
           {{ 'map.click-hint' | translate }}
         }
       </small>
-      @if (locationError()) {
-        <small class="text-sm tag-danger">{{ locationError() | translate }}</small>
+      @if (error()) {
+        <small class="text-sm tag-danger">{{ error() | translate }}</small>
       }
     </div>
   `,
@@ -76,7 +86,10 @@ export class MapPicker implements AfterViewInit, OnDestroy {
   readonly inputId = input.required<string>();
   readonly savedAddresses = input<SavedPlace[]>([]);
 
-  protected readonly locationError = signal('');
+  protected readonly error = signal('');
+  protected readonly searching = signal(false);
+  private readonly geocoding = inject(GeocodingApi);
+  private readonly locale = inject(LocaleService);
   private readonly mapElement = viewChild.required<ElementRef<HTMLDivElement>>('mapElement');
   private map: L.Map | null = null;
   private marker: L.CircleMarker | null = null;
@@ -92,7 +105,10 @@ export class MapPicker implements AfterViewInit, OnDestroy {
     this.map = L.map(this.mapElement().nativeElement).setView(MapPicker.LIMA, 11);
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; OpenStreetMap' }).addTo(this.map);
     this.map.on('click', (event: L.LeafletMouseEvent) => {
-      this.update({ latitude: Number(event.latlng.lat.toFixed(6)), longitude: Number(event.latlng.lng.toFixed(6)) });
+      const latitude = Number(event.latlng.lat.toFixed(6));
+      const longitude = Number(event.latlng.lng.toFixed(6));
+      this.update({ latitude, longitude });
+      void this.fillAddress(latitude, longitude);
     });
     const { latitude, longitude } = this.value();
     this.placeMarker(latitude, longitude, latitude !== null);
@@ -113,18 +129,53 @@ export class MapPicker implements AfterViewInit, OnDestroy {
     this.placeMarker(saved.latitude, saved.longitude, true);
   }
 
+  protected async searchAddress(): Promise<void> {
+    const address = this.value().address?.trim();
+    if (!address) {
+      this.error.set('validation.address-required');
+      return;
+    }
+    this.searching.set(true);
+    try {
+      const found = await this.geocoding.search(address, this.locale.language());
+      if (!found) {
+        this.error.set('errors.address-not-found');
+        return;
+      }
+      this.error.set('');
+      this.update({ latitude: found.latitude, longitude: found.longitude });
+      this.placeMarker(found.latitude, found.longitude, true);
+    } catch (error) {
+      this.error.set(error instanceof Error ? error.message : 'errors.geocoding-failed');
+    } finally {
+      this.searching.set(false);
+    }
+  }
+
+  /** Writes the address of a clicked point only when the user has not written one. */
+  private async fillAddress(latitude: number, longitude: number): Promise<void> {
+    if (this.value().address?.trim()) return;
+    try {
+      const address = await this.geocoding.reverse(latitude, longitude, this.locale.language());
+      if (address && !this.value().address?.trim()) this.update({ address });
+    } catch {
+      // The address stays empty; the user can still write it.
+    }
+  }
+
   protected useMyLocation(): void {
     if (!navigator.geolocation) {
-      this.locationError.set('errors.geolocation-unavailable');
+      this.error.set('errors.geolocation-unavailable');
       return;
     }
     navigator.geolocation.getCurrentPosition(position => {
-      this.locationError.set('');
+      this.error.set('');
       const latitude = Number(position.coords.latitude.toFixed(6));
       const longitude = Number(position.coords.longitude.toFixed(6));
       this.update({ latitude, longitude });
       this.placeMarker(latitude, longitude, true);
-    }, () => this.locationError.set('errors.geolocation-denied'));
+      void this.fillAddress(latitude, longitude);
+    }, () => this.error.set('errors.geolocation-denied'));
   }
 
   private placeMarker(latitude: number | null, longitude: number | null, pan = false): void {
