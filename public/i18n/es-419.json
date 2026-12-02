@@ -62,7 +62,8 @@
     "send": "Enviar",
     "show-password": "Mostrar contraseña",
     "hide-password": "Ocultar contraseña",
-    "open": "Abrir"
+    "open": "Abrir",
+    "save": "Guardar"
   },
   "messages": {
     "done": "Listo"
@@ -74,7 +75,9 @@
     "geolocation-denied": "Se negó el permiso de ubicación.",
     "geolocation-unavailable": "Este navegador no puede compartir su ubicación.",
     "address-not-found": "No encontramos esa dirección. Haz clic en el mapa para marcar el punto.",
-    "geocoding-failed": "La búsqueda de direcciones no está disponible ahora. Haz clic en el mapa para marcar el punto."
+    "geocoding-failed": "La búsqueda de direcciones no está disponible ahora. Haz clic en el mapa para marcar el punto.",
+    "invalid-request": "Algunos campos no son válidos. Revísalos e inténtalo de nuevo.",
+    "session-expired": "Tu sesión expiró. Inicia sesión de nuevo."
   },
   "alerts": {
     "offers-waiting": "Tienes {{ count }} oferta(s) esperando tu respuesta",
@@ -130,7 +133,20 @@
     "pickup-until": "Recojo hasta",
     "reason": "Motivo",
     "serial-number": "Número de serie",
-    "type": "Tipo"
+    "type": "Tipo",
+    "model": "Modelo",
+    "max-load": "Carga máxima",
+    "volume": "Volumen",
+    "length": "Largo",
+    "width": "Ancho",
+    "height": "Alto",
+    "sex": "Sexo",
+    "experience": "Experiencia",
+    "label": "Nombre",
+    "address": "Dirección",
+    "coordinates": "Coordenadas",
+    "business-type": "Tipo de negocio",
+    "comment": "Comentario"
   },
   "columns": {
     "trip": "Viaje",
@@ -159,7 +175,9 @@
     "counterpart": "Contraparte",
     "departure": "Salida",
     "shipment": "Envío",
-    "slots": "Cupos"
+    "slots": "Cupos",
+    "reason": "Motivo",
+    "points": "Puntos"
   },
   "filters": {
     "all-statuses": "Todos los estados",
@@ -257,7 +275,10 @@
     "submit": "Iniciar sesión",
     "no-account": "¿No tienes cuenta?",
     "as-carrier": "Regístrate como transportista",
-    "as-merchant": "Regístrate como emprendedor"
+    "as-merchant": "Regístrate como emprendedor",
+    "create-account": "Crea una cuenta",
+    "show-password": "Mostrar contraseña",
+    "hide-password": "Ocultar contraseña"
   },
   "sign-up": {
     "title": "Crea tu cuenta",
@@ -278,7 +299,11 @@
     "read-terms": "Lee los Términos y Condiciones y la Política de Privacidad",
     "submit": "Crear cuenta",
     "have-account": "¿Ya tienes una cuenta?",
-    "choose-role": "Elige tu tipo de cuenta"
+    "choose-role": "Elige tu tipo de cuenta",
+    "roles": "¿Cómo usarás Trazza?",
+    "roles-hint": "Puedes elegir ambos y agregar el otro rol después desde tu perfil.",
+    "business": "Tu negocio",
+    "privacy": "Tu DNI y tus datos personales se guardan cifrados y solo se usan para verificar tu identidad."
   },
   "profile": {
     "title": "Perfil",
@@ -289,7 +314,23 @@
     "pending-verification": "Verificación pendiente",
     "rating": "Calificación",
     "ratings-count": "Calificaciones",
-    "saved": "Perfil actualizado."
+    "saved": "Perfil actualizado.",
+    "account": "Cuenta",
+    "roles": "Roles",
+    "identity": "Identidad",
+    "verify-identity": "Verificar identidad",
+    "verify-hint": "La verificación con RENIEC es simulada en esta versión.",
+    "contact": "Datos de contacto",
+    "business": "Negocio",
+    "become-carrier": "Hazte transportista",
+    "become-carrier-hint": "Publica tus rutas de retorno y lleva carga en el camino de regreso.",
+    "add-carrier-role": "Agregar rol de transportista",
+    "become-merchant": "Hazte comerciante",
+    "add-merchant-role": "Agregar rol de comerciante",
+    "identity-saved": "Datos de contacto guardados",
+    "business-saved": "Datos del negocio guardados",
+    "role-added": "Rol agregado",
+    "verification-sent": "Verificación de identidad enviada"
   },
   "vehicle": {
     "list-title": "Mis vehículos",
@@ -309,7 +350,13 @@
     "deactivate": "Desactivar",
     "confirm-delete": "¿Eliminar el vehículo {{ plate }}?",
     "empty-title": "Aún no tienes vehículos",
-    "empty-content": "Agrega un vehículo para empezar a publicar rutas de retorno."
+    "empty-content": "Agrega un vehículo para empezar a publicar rutas de retorno.",
+    "title": "Mis camiones",
+    "subtitle": "Camiones que usas en tus rutas de retorno.",
+    "edit": "Editar camión",
+    "volume-auto": "Se calcula con las medidas si lo dejas vacío",
+    "confirm-deactivate": "¿Desactivar el camión {{ plate }}? Ya no se ofrecerá para nuevas rutas.",
+    "deactivated": "Camión desactivado"
   },
   "return-route": {
     "list-title": "Mis rutas de retorno",
@@ -578,7 +625,15 @@
     "rate-carrier": "Calificar al transportista",
     "score": "Puntuación",
     "tags": "Lo que destacó",
-    "rate": "Calificar a {{name}}"
+    "rate": "Calificar a {{name}}",
+    "list-title": "Calificaciones",
+    "list-subtitle": "Lo que transportistas y comerciantes opinaron de ti después de cada viaje.",
+    "count": "{{ count }} calificación(es) recibida(s)",
+    "view-trip": "Ver viaje",
+    "empty": "Aún no tienes calificaciones.",
+    "title": "Califica a {{ name }}",
+    "points-hint": "Ganas puntos de fidelidad por cada calificación que envías.",
+    "send": "Enviar calificación"
   },
   "reputation": {
     "title": "Calificaciones",
@@ -872,7 +927,13 @@
     "volume-positive": "El volumen debe ser mayor que 0.",
     "weight-positive": "El peso debe ser mayor que 0.",
     "simulator-stops-required": "El viaje necesita al menos dos puntos en el mapa.",
-    "simulator-steps-invalid": "Usa entre 2 y 200 puntos por tramo."
+    "simulator-steps-invalid": "Usa entre 2 y 200 puntos por tramo.",
+    "score-range": "Elige de 1 a 5 estrellas.",
+    "points-positive": "Escribe una cantidad entera de puntos mayor que 0.",
+    "points-insufficient": "No tienes suficientes puntos.",
+    "role-required": "Elige al menos un rol.",
+    "merchant-data-required": "Escribe el nombre y el tipo del negocio.",
+    "label-required": "Escribe un nombre para la dirección."
   },
   "languages": {
     "en-US": "Inglés",
@@ -1076,5 +1137,34 @@
     "failed": "La simulación se detuvo porque no se pudo enviar un punto.",
     "point-sent": "Punto {{ index }}/{{ total }} enviado, viaje {{ status }}.",
     "alert": "Alerta de desvío: {{ km }} km."
+  },
+  "points": {
+    "title": "Puntos de fidelidad",
+    "subtitle": "Puntos que ganas con viajes completados y calificaciones.",
+    "balance": "Puntos disponibles",
+    "redeem": "Canjear puntos",
+    "rules": "Los puntos se ganan con viajes confirmados y calificaciones y no se pueden transferir.",
+    "redeemed": "Puntos canjeados"
+  },
+  "driver": {
+    "title": "Conductores",
+    "subtitle": "Personas que manejan tus camiones.",
+    "add": "Agregar conductor",
+    "edit": "Editar conductor",
+    "deactivate": "Desactivar conductor",
+    "deactivated": "Conductor desactivado",
+    "saved": "Conductor guardado",
+    "sex-none": "Prefiero no decirlo",
+    "sex-f": "Femenino",
+    "sex-m": "Masculino",
+    "sex-x": "Otro"
+  },
+  "saved-address": {
+    "title": "Direcciones guardadas",
+    "subtitle": "Lugares que usas seguido, listos para elegir en el mapa.",
+    "add": "Agregar dirección",
+    "label-placeholder": "Almacén, tienda, casa...",
+    "saved": "Dirección guardada",
+    "deleted": "Dirección eliminada"
   }
 }
